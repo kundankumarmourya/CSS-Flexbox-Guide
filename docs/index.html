@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Flexbox Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+
+:root {
+  --paper: #0B0F17;
+  --surface: #111827;
+  --surface-2: #161F30;
+  --ink: #F8FAFC;
+  --ink2: #CBD5E1;
+  --mute: #94A3B8;
+  --hair: #1E293B;
+  --accent: #0EA5E9;
+  --accent-text: #7DD3FC;
+  --accent-soft: #0C253A;
+  --target: #8B5CF6;
+  --target-text: #C4B5FD;
+  --accent-2: #059669;
+  --accent-2-text: #6EE7B7;
+  --pad-x: clamp(20px, 3vw, 48px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.55;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  width: 100%;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: var(--ink);
+  margin: 0;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(44px, 6.5vw, 88px);
+  font-weight: 700;
+  line-height: 0.98;
+}
+
+h2 {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 12px;
+  color: var(--ink2);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+code, pre {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+code {
+  font-size: 0.88em;
+  background: var(--surface-2);
+  color: var(--accent-text);
+  padding: 2px 6px;
+}
+
+pre {
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  background: #070A10;
+  color: #E2E8F0;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-x: auto;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  border-left: 3px solid var(--accent);
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Full-screen Hero */
+.hero {
+  width: 100%;
+  min-height: 92svh;
+  padding: 40px var(--pad-x) 48px;
+  background:
+    linear-gradient(to right, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+    var(--paper);
+  background-size: 64px 64px;
+  border-bottom: 1px solid var(--hair);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+  gap: 48px;
+  align-items: end;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 36px;
+}
+
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hair);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+
+.hero-title-group {
+  margin-top: auto;
+}
+
+.hero-title-group h1 span {
+  color: var(--accent-text);
+}
+
+.hero-deck {
+  margin-top: 22px;
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.5;
+  color: var(--ink2);
+  max-width: 60ch;
+}
+
+.hero-right {
+  border-left: 1px solid var(--hair);
+  padding-left: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.jump-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mute);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.jump-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+}
+
+.jump-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--hair);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.jump-link:hover {
+  color: var(--accent-text);
+  border-bottom-color: var(--accent);
+  text-decoration: none;
+}
+
+.jump-link small {
+  font-size: 12px;
+  color: var(--mute);
+}
+
+/* Full-width Sections */
+.band {
+  width: 100%;
+  padding: 56px var(--pad-x);
+  border-bottom: 1px solid var(--hair);
+}
+
+.band-alt {
+  background: var(--surface);
+}
+
+.band-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--accent);
+  margin-bottom: 32px;
+}
+
+.band-sub {
+  font-size: 14.5px;
+  color: var(--mute);
+  margin: 0;
+}
+
+/* Full-width Quick Reference Matrix */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--hair);
+  background: var(--surface-2);
+}
+
+td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+td code {
+  white-space: nowrap;
+  font-size: 12.5px;
+}
+
+td code.bs-cls {
+  color: var(--accent-2-text);
+  background: rgba(5, 150, 105, 0.14);
+}
+
+td.scope-c {
+  color: var(--accent-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td.scope-i {
+  color: var(--target-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Two-Column Full-Screen Property Rows */
+.prop-row {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 32px 48px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--hair);
+  align-items: start;
+}
+
+.prop-row:first-of-type {
+  padding-top: 8px;
+}
+
+.prop-row:last-of-type {
+  border-bottom: none;
+  padding-bottom: 8px;
+}
+
+.prop-spec {
+  position: sticky;
+  top: 24px;
+}
+
+.prop-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.prop-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.prop-meta strong {
+  color: var(--ink);
+}
+
+.prop-meta .bs-tag {
+  color: var(--accent-2-text);
+  font-weight: 600;
+}
+
+.prop-spec p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink2);
+}
+
+/* Demo Grid filling full remaining width */
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.demo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hair);
+}
+
+.demo-code {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.demo-def {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.demo-bs {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent-2-text);
+}
+
+.demo-note {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mute);
+  margin: 0;
+}
+
+/* Live Flexbox Stage */
+.fx {
+  display: flex;
+  background: #070A10;
+  border: 1px dashed #334155;
+  padding: 6px;
+  gap: 6px;
+  min-height: 76px;
+}
+
+.fx.inline-demo {
+  display: inline-flex;
+  vertical-align: top;
+}
+
+.fx-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #071019;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 10px;
+  min-width: 34px;
+  min-height: 34px;
+}
+
+.fx-item.target {
+  background: var(--target);
+  color: #FFFFFF;
+}
+
+.fx-item.alt {
+  background: var(--accent-2);
+  color: #FFFFFF;
+}
+
+.fx-item.sm {
+  font-size: 12px;
+  padding: 6px 8px;
+}
+
+.fx-item.tall {
+  min-height: 58px;
+}
+
+.fx-item.short {
+  min-height: 28px;
+  padding: 4px 8px;
+}
+
+.fx-item.lg-text {
+  font-size: 18px;
+  padding: 10px 10px 4px;
+}
+
+.fx-tall {
+  height: 146px;
+}
+
+.fx-wrap-box {
+  height: 162px;
+  flex-wrap: wrap;
+}
+
+.fx-wrap-box .fx-item {
+  width: 31%;
+  min-height: 36px;
+}
+
+.fx-wrap-box .fx-item.tall-box {
+  min-height: 56px;
+}
+
+.fx-dir {
+  min-height: 136px;
+}
+
+.fx-dir .fx-item {
+  padding: 5px 10px;
+  min-height: 28px;
+  font-size: 12px;
+}
+
+.fx-wrap-demo .fx-item {
+  flex: 0 0 28%;
+  min-height: 32px;
+  padding: 6px;
+  font-size: 12px;
+}
+
+.fx-justify .fx-item {
+  min-width: 48px;
+  min-height: 42px;
+}
+
+.fx-order .fx-item {
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  padding: 8px 6px;
+}
+
+.fx-order .fx-item span {
+  font-weight: 500;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.fx-basis .fx-item {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  font-size: 12px;
+}
+
+.inline-host {
+  background: var(--surface-2);
+  border: 1px solid var(--hair);
+  padding: 8px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+
+.inline-host .after-text {
+  display: inline;
+  margin-left: 8px;
+  color: var(--ink2);
+}
+
+/* Recipe Band */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+}
+
+.recipe-col {
+  padding-top: 16px;
+  border-top: 2px solid var(--target);
+}
+
+.recipe-col h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.recipe-col p {
+  font-size: 14px;
+  color: var(--mute);
+  margin-bottom: 12px;
+}
+
+/* Concept Strip */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px 40px;
+}
+
+.concept-grid h3 {
+  font-size: 17px;
+  color: var(--accent-text);
+  margin-bottom: 6px;
+}
+
+.concept-grid p {
+  font-size: 14.5px;
+  color: var(--ink2);
+}
+
+/* Responsive */
+@media screen and (max-width: 960px) {
+  .hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .hero-right {
+    border-left: none;
+    border-top: 1px solid var(--hair);
+    padding-left: 0;
+    padding-top: 24px;
+  }
+  .prop-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .prop-spec {
+    position: static;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  .jump-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+  .prop-row, .demo-item, .fx, .recipe-col, .concept-grid { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-left">
+    <div class="hero-top">
+      <span>CSS Flexbox + Bootstrap 5</span>
+      <span>15 properties · Zero JS · Full-screen visual guide</span>
+    </div>
+    <div class="hero-title-group">
+      <h1>CSS <span>Flexbox</span><br>Studio Reference</h1>
+      <p class="hero-deck">Edge-to-edge live visual specification covering all 9 container properties, 6 item properties, <code>space-evenly</code> alignment, auto-margin layout recipes, and matching Bootstrap 5 utility classes.</p>
+    </div>
+  </div>
+  <nav class="hero-right" aria-label="Property index">
+    <div class="jump-title">Quick jump — 15 properties</div>
+    <div class="jump-grid">
+      <a class="jump-link" href="#p-display">display <small>C</small></a>
+      <a class="jump-link" href="#p-order">order <small>I</small></a>
+      <a class="jump-link" href="#p-direction">flex-direction <small>C</small></a>
+      <a class="jump-link" href="#p-grow">flex-grow <small>I</small></a>
+      <a class="jump-link" href="#p-wrap">flex-wrap <small>C</small></a>
+      <a class="jump-link" href="#p-shrink">flex-shrink <small>I</small></a>
+      <a class="jump-link" href="#p-flow">flex-flow <small>C</small></a>
+      <a class="jump-link" href="#p-basis">flex-basis <small>I</small></a>
+      <a class="jump-link" href="#p-justify">justify-content <small>C</small></a>
+      <a class="jump-link" href="#p-flex">flex <small>I</small></a>
+      <a class="jump-link" href="#p-align-items">align-items <small>C</small></a>
+      <a class="jump-link" href="#p-align-self">align-self <small>I</small></a>
+      <a class="jump-link" href="#p-align-content">align-content <small>C</small></a>
+      <a class="jump-link" href="#p-recipes">recipes <small>↗</small></a>
+      <a class="jump-link" href="#p-gap">gap <small>C</small></a>
+      <a class="jump-link" href="#p-place">place-content <small>C</small></a>
+    </div>
+  </nav>
+</header>
+
+<section class="band band-alt">
+  <div class="concept-grid">
+    <div>
+      <h3>Main axis vs. cross axis</h3>
+      <p>With default <code>flex-direction: row</code>, the <strong>main axis</strong> runs left-to-right and the <strong>cross axis</strong> runs top-to-bottom. Switching to <code>column</code> rotates both axes 90°.</p>
+    </div>
+    <div>
+      <h3>Single line vs. multi-line</h3>
+      <p><code>align-items</code> aligns items within each line. <code>align-content</code> distributes space <em>between lines</em> and only activates when <code>flex-wrap: wrap</code> creates multiple lines.</p>
+    </div>
+    <div>
+      <h3>Bootstrap 5 responsive infixes</h3>
+      <p>Most Bootstrap flex utilities accept breakpoint prefixes: <code>-sm-</code>, <code>-md-</code>, <code>-lg-</code>, <code>-xl-</code>, and <code>-xxl-</code> (for example <code>.flex-md-row</code>, <code>.justify-content-lg-between</code>).</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="band-head">
+    <h2>Complete property &amp; Bootstrap 5 matrix</h2>
+    <p class="band-sub">Full-width index of all 15 Flexbox properties.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Scope</th>
+          <th>Default</th>
+          <th>Bootstrap 5 Utility</th>
+          <th>Summary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>display</code></td><td class="scope-c">Container</td><td><code>block</code></td><td><code class="bs-cls">.d-flex</code> / <code class="bs-cls">.d-inline-flex</code></td><td>Creates a block or inline flex formatting context</td></tr>
+        <tr><td><code>flex-direction</code></td><td class="scope-c">Container</td><td><code>row</code></td><td><code class="bs-cls">.flex-row</code> / <code class="bs-cls">.flex-column</code></td><td>Sets axis direction and item flow order</td></tr>
+        <tr><td><code>flex-wrap</code></td><td class="scope-c">Container</td><td><code>nowrap</code></td><td><code class="bs-cls">.flex-wrap</code> / <code class="bs-cls">.flex-nowrap</code></td><td>Single-line overflow vs. multi-line wrapping</td></tr>
+        <tr><td><code>flex-flow</code></td><td class="scope-c">Container</td><td><code>row nowrap</code></td><td>— (combine classes)</td><td>Shorthand for <code>flex-direction</code> and <code>flex-wrap</code></td></tr>
+        <tr><td><code>justify-content</code></td><td class="scope-c">Container</td><td><code>flex-start</code></td><td><code class="bs-cls">.justify-content-*</code></td><td>Distributes items along the main axis (incl. <code>space-evenly</code>)</td></tr>
+        <tr><td><code>align-items</code></td><td class="scope-c">Container</td><td><code>stretch</code></td><td><code class="bs-cls">.align-items-*</code></td><td>Aligns items along the cross axis in each line</td></tr>
+        <tr><td><code>align-content</code></td><td class="scope-c">Container</td><td><code>stretch</code></td><td><code class="bs-cls">.align-content-*</code></td><td>Distributes wrapped lines along the cross axis</td></tr>
+        <tr><td><code>gap</code></td><td class="scope-c">Container</td><td><code>0</code></td><td><code class="bs-cls">.gap-0</code> … <code class="bs-cls">.gap-5</code></td><td>Uniform or split <code>row-gap</code> / <code>column-gap</code> spacing</td></tr>
+        <tr><td><code>place-content</code></td><td class="scope-c">Container</td><td><code>normal</code></td><td>— (combine classes)</td><td>Shorthand for <code>align-content</code> + <code>justify-content</code></td></tr>
+        <tr><td><code>order</code></td><td class="scope-i">Item</td><td><code>0</code></td><td><code class="bs-cls">.order-first</code> / <code class="bs-cls">.order-0–5</code></td><td>Reorders an item visually relative to siblings</td></tr>
+        <tr><td><code>flex-grow</code></td><td class="scope-i">Item</td><td><code>0</code></td><td><code class="bs-cls">.flex-grow-0</code> / <code class="bs-cls">.flex-grow-1</code></td><td>Share of leftover main-axis space absorbed</td></tr>
+        <tr><td><code>flex-shrink</code></td><td class="scope-i">Item</td><td><code>1</code></td><td><code class="bs-cls">.flex-shrink-0</code> / <code class="bs-cls">.flex-shrink-1</code></td><td>Share of main-axis space deficit yielded</td></tr>
+        <tr><td><code>flex-basis</code></td><td class="scope-i">Item</td><td><code>auto</code></td><td>— (custom CSS)</td><td>Initial size before grow/shrink distribution</td></tr>
+        <tr><td><code>flex</code></td><td class="scope-i">Item</td><td><code>0 1 auto</code></td><td><code class="bs-cls">.flex-fill</code></td><td>Shorthand for <code>grow shrink basis</code></td></tr>
+        <tr><td><code>align-self</code></td><td class="scope-i">Item</td><td><code>auto</code></td><td><code class="bs-cls">.align-self-*</code></td><td>Per-item override for <code>align-items</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band band-alt">
+  <div class="band-head">
+    <h2>Container properties</h2>
+    <p class="band-sub">Applied to the parent element. Live demos fill available viewport width.</p>
+  </div>
+
+  <article class="prop-row" id="p-display">
+    <div class="prop-spec">
+      <div class="prop-name">display</div>
+      <div class="prop-meta">
+        <span>Default: <strong>block</strong></span>
+        <span class="bs-tag">.d-flex / .d-inline-flex</span>
+      </div>
+      <p>Turns an element into a flex container. Use <code>flex</code> for block-level width or <code>inline-flex</code> to shrink-wrap inline beside text.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-code"><span>display: flex;</span></div>
+        <div class="inline-host">
+          <div class="fx"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div></div>
+          <div class="after-text" style="display:block; margin:6px 0 0;">Text flows onto next line</div>
+        </div>
+        <div class="demo-bs">.d-flex</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>display: inline-flex;</span></div>
+        <div class="inline-host">
+          <div class="fx inline-demo" style="min-height:48px;"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div></div>
+          <span class="after-text">Text sits beside it</span>
+        </div>
+        <div class="demo-bs">.d-inline-flex</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="prop-row" id="p-direction">
+    <div class="prop-spec">
+      <div class="prop-name">flex-direction</div>
+      <div class="prop-meta">
+        <span>Default: <strong>row</strong></span>
+        <span class="bs-tag">.flex-row / .flex-column</span>
+      </div>
+      <p>Defines how flex items are ordered along the main axis or cross axis.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-code"><span>row</span><span class="demo-def">default</span></div>
+        <div class="fx fx-dir" style="flex-direction:row; align-items:flex-start;"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div><div class="fx-item">4</div></div>
+        <div class="demo-bs">.flex-row</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>row-reverse</span></div>
+        <div class="fx fx-dir" style="flex-direction:row-reverse; align-items:flex-start;"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div><div class="fx-item">4</div></div>
+        <div class="demo-bs">.flex-row-reverse</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>column</span></div>
+        <div class="fx fx-dir" style="flex-direction:column;"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div><div class="fx-item">4</div></div>
+        <div class="demo-bs">.flex-column</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>column-reverse</span></div>
+        <div class="fx fx-dir" style="flex-direction:column-reverse;"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div><div class="fx-item">4</div></div>
+        <div class="demo-bs">.flex-column-reverse</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="prop-row" id="p-wrap">
+    <div class="prop-spec">
+      <div class="prop-name">flex-wrap</div>
+      <div class="prop-meta">
+        <span>Default: <strong>nowrap</strong></span>
+        <span class="bs-tag">.flex-wrap / .flex-nowrap</span>
+      </div>
+      <p>Controls whether items stay on one line or wrap onto additional lines when space runs out.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-code"><span>nowrap</span><span class="demo-def">default</span></div>
+        <div class="fx fx-wrap-demo" style="flex-wrap:nowrap; overflow:hidden;"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div><div class="fx-item">4</div><div class="fx-item">5</div></div>
+        <div class="demo-bs">.flex-nowrap</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>wrap</span></div>
+        <div class="fx fx-wrap-demo" style="flex-wrap:wrap;"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div><div class="fx-item">4</div><div class="fx-item">5</div><div class="fx-item">6</div></div>
+        <div class="demo-bs">.flex-wrap</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>wrap-reverse</span></div>
+        <div class="fx fx-wrap-demo" style="flex-wrap:wrap-reverse;"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div><div class="fx-item">4</div><div class="fx-item">5</div><div class="fx-item">6</div></div>
+        <div class="demo-bs">.flex-wrap-reverse</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="prop-row" id="p-flow">
+    <div class="prop-spec">
+      <div class="prop-name">flex-flow</div>
+      <div class="prop-meta">
+        <span>Default: <strong>row nowrap</strong></span>
+        <span class="bs-tag">.flex-row.flex-wrap</span>
+      </div>
+      <p>Shorthand combining <code>flex-direction</code> and <code>flex-wrap</code> into a single declaration.</p>
+    </div>
+    <div>
+      <pre><code>.container {
+  display: flex;
+  flex-flow: row wrap; /* direction wrap */
+}</code></pre>
+    </div>
+  </article>
+
+  <article class="prop-row" id="p-justify">
+    <div class="prop-spec">
+      <div class="prop-name">justify-content</div>
+      <div class="prop-meta">
+        <span>Default: <strong>flex-start</strong></span>
+        <span class="bs-tag">.justify-content-*</span>
+      </div>
+      <p>Aligns items along the main axis, including <code>space-evenly</code> for identical gaps everywhere.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-code"><span>flex-start</span><span class="demo-def">default</span></div>
+        <div class="fx fx-justify" style="justify-content:flex-start;"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div></div>
+        <div class="demo-bs">.justify-content-start</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>flex-end</span></div>
+        <div class="fx fx-justify" style="justify-content:flex-end;"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div></div>
+        <div class="demo-bs">.justify-content-end</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>center</span></div>
+        <div class="fx fx-justify" style="justify-content:center;"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div></div>
+        <div class="demo-bs">.justify-content-center</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>space-between</span></div>
+        <div class="fx fx-justify" style="justify-content:space-between;"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div></div>
+        <div class="demo-bs">.justify-content-between</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>space-around</span></div>
+        <div class="fx fx-justify" style="justify-content:space-around;"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div></div>
+        <div class="demo-bs">.justify-content-around</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>space-evenly</span></div>
+        <div class="fx fx-justify" style="justify-content:space-evenly;"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div></div>
+        <div class="demo-bs">.justify-content-evenly</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="prop-row" id="p-align-items">
+    <div class="prop-spec">
+      <div class="prop-name">align-items</div>
+      <div class="prop-meta">
+        <span>Default: <strong>stretch</strong></span>
+        <span class="bs-tag">.align-items-*</span>
+      </div>
+      <p>Aligns items along the cross axis within each line (vertical by default).</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-code"><span>flex-start</span></div>
+        <div class="fx fx-tall" style="align-items:flex-start;"><div class="fx-item">1</div><div class="fx-item tall">2</div><div class="fx-item">3</div><div class="fx-item short">4</div><div class="fx-item">5</div></div>
+        <div class="demo-bs">.align-items-start</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>flex-end</span></div>
+        <div class="fx fx-tall" style="align-items:flex-end;"><div class="fx-item">1</div><div class="fx-item tall">2</div><div class="fx-item">3</div><div class="fx-item short">4</div><div class="fx-item">5</div></div>
+        <div class="demo-bs">.align-items-end</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>center</span></div>
+        <div class="fx fx-tall" style="align-items:center;"><div class="fx-item">1</div><div class="fx-item tall">2</div><div class="fx-item">3</div><div class="fx-item short">4</div><div class="fx-item">5</div></div>
+        <div class="demo-bs">.align-items-center</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>baseline</span></div>
+        <div class="fx fx-tall" style="align-items:baseline;"><div class="fx-item">1</div><div class="fx-item lg-text">2</div><div class="fx-item">3</div><div class="fx-item short">4</div><div class="fx-item">5</div></div>
+        <div class="demo-bs">.align-items-baseline</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>stretch</span><span class="demo-def">default</span></div>
+        <div class="fx fx-tall" style="align-items:stretch;"><div class="fx-item">1</div><div class="fx-item">2</div><div class="fx-item">3</div><div class="fx-item">4</div><div class="fx-item">5</div></div>
+        <div class="demo-bs">.align-items-stretch</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="prop-row" id="p-align-content">
+    <div class="prop-spec">
+      <div class="prop-name">align-content</div>
+      <div class="prop-meta">
+        <span>Default: <strong>stretch</strong></span>
+        <span class="bs-tag">.align-content-*</span>
+      </div>
+      <p>Aligns wrapped lines along the cross axis. Requires <code>flex-wrap: wrap</code> with 2+ lines.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-code"><span>stretch</span><span class="demo-def">default</span></div>
+        <div class="fx fx-wrap-box" style="align-content:stretch;"><div class="fx-item">1</div><div class="fx-item tall-box">2</div><div class="fx-item">3</div><div class="fx-item">4</div><div class="fx-item">5</div></div>
+        <div class="demo-bs">.align-content-stretch</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>flex-start</span></div>
+        <div class="fx fx-wrap-box" style="align-content:flex-start;"><div class="fx-item">1</div><div class="fx-item tall-box">2</div><div class="fx-item">3</div><div class="fx-item">4</div><div class="fx-item">5</div></div>
+        <div class="demo-bs">.align-content-start</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>flex-end</span></div>
+        <div class="fx fx-wrap-box" style="align-content:flex-end;"><div class="fx-item">1</div><div class="fx-item tall-box">2</div><div class="fx-item">3</div><div class="fx-item">4</div><div class="fx-item">5</div></div>
+        <div class="demo-bs">.align-content-end</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>center</span></div>
+        <div class="fx fx-wrap-box" style="align-content:center;"><div class="fx-item">1</div><div class="fx-item tall-box">2</div><div class="fx-item">3</div><div class="fx-item">4</div><div class="fx-item">5</div></div>
+        <div class="demo-bs">.align-content-center</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>space-between</span></div>
+        <div class="fx fx-wrap-box" style="align-content:space-between;"><div class="fx-item">1</div><div class="fx-item tall-box">2</div><div class="fx-item">3</div><div class="fx-item">4</div><div class="fx-item">5</div></div>
+        <div class="demo-bs">.align-content-between</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>space-around</span></div>
+        <div class="fx fx-wrap-box" style="align-content:space-around;"><div class="fx-item">1</div><div class="fx-item tall-box">2</div><div class="fx-item">3</div><div class="fx-item">4</div><div class="fx-item">5</div></div>
+        <div class="demo-bs">.align-content-around</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>space-evenly</span></div>
+        <div class="fx fx-wrap-box" style="align-content:space-evenly;"><div class="fx-item">1</div><div class="fx-item tall-box">2</div><div class="fx-item">3</div><div class="fx-item">4</div><div class="fx-item">5</div></div>
+        <div class="demo-bs">— (custom CSS)</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="prop-row" id="p-gap">
+    <div class="prop-spec">
+      <div class="prop-name">gap</div>
+      <div class="prop-meta">
+        <span>Default: <strong>0</strong></span>
+        <span class="bs-tag">.gap-* / .row-gap-* / .column-gap-*</span>
+      </div>
+      <p>Sets clean spacing between flex items without adding outer margins. Accepts <code>row-gap column-gap</code>.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-code"><span>gap: 4px;</span></div>
+        <div class="fx" style="flex-wrap:wrap; gap:4px;"><div class="fx-item" style="width:30%;">1</div><div class="fx-item" style="width:30%;">2</div><div class="fx-item" style="width:30%;">3</div><div class="fx-item" style="width:30%;">4</div><div class="fx-item" style="width:30%;">5</div><div class="fx-item" style="width:30%;">6</div></div>
+        <div class="demo-bs">.gap-1 (0.25rem)</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>gap: 16px;</span></div>
+        <div class="fx" style="flex-wrap:wrap; gap:16px;"><div class="fx-item" style="width:28%;">1</div><div class="fx-item" style="width:28%;">2</div><div class="fx-item" style="width:28%;">3</div><div class="fx-item" style="width:28%;">4</div><div class="fx-item" style="width:28%;">5</div><div class="fx-item" style="width:28%;">6</div></div>
+        <div class="demo-bs">.gap-3 (1rem)</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>gap: 20px 6px;</span></div>
+        <div class="fx" style="flex-wrap:wrap; row-gap:20px; column-gap:6px;"><div class="fx-item" style="width:30%;">1</div><div class="fx-item" style="width:30%;">2</div><div class="fx-item" style="width:30%;">3</div><div class="fx-item" style="width:30%;">4</div><div class="fx-item" style="width:30%;">5</div><div class="fx-item" style="width:30%;">6</div></div>
+        <div class="demo-bs">.row-gap-4 .column-gap-1</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="prop-row" id="p-place">
+    <div class="prop-spec">
+      <div class="prop-name">place-content</div>
+      <div class="prop-meta">
+        <span>Default: <strong>normal</strong></span>
+        <span class="bs-tag">.align-content-* .justify-content-*</span>
+      </div>
+      <p>Shorthand for <code>align-content</code> followed by <code>justify-content</code>. A single value sets both axes.</p>
+    </div>
+    <div>
+      <pre><code>.container {
+  display: flex;
+  flex-wrap: wrap;
+  place-content: center space-between;
+}</code></pre>
+    </div>
+  </article>
+</section>
+
+<section class="band">
+  <div class="band-head">
+    <h2>Item properties</h2>
+    <p class="band-sub">Applied to individual children. Target items are shown in violet.</p>
+  </div>
+
+  <article class="prop-row" id="p-order">
+    <div class="prop-spec">
+      <div class="prop-name">order</div>
+      <div class="prop-meta">
+        <span>Default: <strong>0</strong></span>
+        <span class="bs-tag">.order-first / .order-0–5 / .order-last</span>
+      </div>
+      <p>Sets the visual order of a flex item relative to its siblings using any negative, zero, or positive integer.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-code"><span>order: 0;</span><span class="demo-def">default</span></div>
+        <div class="fx fx-order"><div class="fx-item" style="order:0;">One<span>0</span></div><div class="fx-item" style="order:0;">Two<span>0</span></div><div class="fx-item target" style="order:0;">Target<span>0</span></div><div class="fx-item" style="order:0;">Four<span>0</span></div></div>
+        <div class="demo-bs">.order-0</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>order: 1;</span></div>
+        <div class="fx fx-order"><div class="fx-item" style="order:0;">One<span>0</span></div><div class="fx-item" style="order:0;">Two<span>0</span></div><div class="fx-item target" style="order:1;">Target<span>1</span></div><div class="fx-item" style="order:0;">Four<span>0</span></div></div>
+        <div class="demo-bs">.order-1</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>order: -1;</span></div>
+        <div class="fx fx-order"><div class="fx-item" style="order:0;">One<span>0</span></div><div class="fx-item" style="order:0;">Two<span>0</span></div><div class="fx-item target" style="order:-1;">Target<span>-1</span></div><div class="fx-item" style="order:0;">Four<span>0</span></div></div>
+        <div class="demo-bs">.order-first</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>13 / -7 / 9 / 5</span></div>
+        <div class="fx fx-order"><div class="fx-item" style="order:13;">One<span>13</span></div><div class="fx-item" style="order:-7;">Two<span>-7</span></div><div class="fx-item target" style="order:9;">Target<span>9</span></div><div class="fx-item" style="order:5;">Four<span>5</span></div></div>
+        <div class="demo-bs">— (custom CSS)</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="prop-row" id="p-grow">
+    <div class="prop-spec">
+      <div class="prop-name">flex-grow</div>
+      <div class="prop-meta">
+        <span>Default: <strong>0</strong></span>
+        <span class="bs-tag">.flex-grow-0 / .flex-grow-1</span>
+      </div>
+      <p>Controls how much extra main-axis space an item claims relative to its siblings.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-code"><span>flex-grow: 0;</span><span class="demo-def">default</span></div>
+        <div class="fx"><div class="fx-item target" style="flex-grow:0;">Target</div><div class="fx-item">Item</div><div class="fx-item">Item</div></div>
+        <div class="demo-bs">.flex-grow-0</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>flex-grow: 1;</span></div>
+        <div class="fx"><div class="fx-item target" style="flex-grow:1;">Target</div><div class="fx-item">Item</div><div class="fx-item">Item</div></div>
+        <div class="demo-bs">.flex-grow-1</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>1 / 2 / 0</span></div>
+        <div class="fx"><div class="fx-item target" style="flex-grow:1;">1</div><div class="fx-item alt" style="flex-grow:2;">2</div><div class="fx-item" style="flex-grow:0;">0</div></div>
+        <div class="demo-bs">— (custom CSS)</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="prop-row" id="p-shrink">
+    <div class="prop-spec">
+      <div class="prop-name">flex-shrink</div>
+      <div class="prop-meta">
+        <span>Default: <strong>1</strong></span>
+        <span class="bs-tag">.flex-shrink-0 / .flex-shrink-1</span>
+      </div>
+      <p>Controls how much an item yields when the container lacks enough main-axis width.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-code"><span>flex-shrink: 1;</span><span class="demo-def">default</span></div>
+        <div class="fx"><div class="fx-item target sm" style="flex-shrink:1; flex-basis:200px;">Shrinks</div><div class="fx-item sm" style="flex-basis:120px;">Foo bar</div><div class="fx-item sm" style="flex-basis:120px;">Lorem</div></div>
+        <div class="demo-bs">.flex-shrink-1</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>flex-shrink: 0;</span></div>
+        <div class="fx" style="overflow:hidden;"><div class="fx-item target sm" style="flex-shrink:0; white-space:nowrap;">Rigid width</div><div class="fx-item sm">Foo bar</div><div class="fx-item sm">Lorem</div></div>
+        <div class="demo-bs">.flex-shrink-0</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>3 vs. 1</span></div>
+        <div class="fx"><div class="fx-item target sm" style="flex:0 0 42%;">100% req</div><div class="fx-item alt sm" style="flex:0 3 42%;">Shrink 3</div><div class="fx-item sm" style="flex:0 1 42%;">Shrink 1</div></div>
+        <div class="demo-bs">— (custom CSS)</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="prop-row" id="p-basis">
+    <div class="prop-spec">
+      <div class="prop-name">flex-basis</div>
+      <div class="prop-meta">
+        <span>Default: <strong>auto</strong></span>
+        <span class="bs-tag">— (custom CSS)</span>
+      </div>
+      <p>Sets the initial main-axis size before leftover space is grown or shrunk.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-code"><span>flex-basis: auto;</span><span class="demo-def">default</span></div>
+        <div class="fx fx-basis"><div class="fx-item target" style="flex-basis:auto;">Flexbox item</div></div>
+        <p class="demo-note">Sized from content or explicit width/height.</p>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>flex-basis: 80px;</span></div>
+        <div class="fx fx-basis"><div class="fx-item target" style="flex-basis:80px;">Flexbox item</div></div>
+        <p class="demo-note">Fixed initial size of <code>80px</code>; text wraps inside.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="prop-row" id="p-flex">
+    <div class="prop-spec">
+      <div class="prop-name">flex</div>
+      <div class="prop-meta">
+        <span>Default: <strong>0 1 auto</strong></span>
+        <span class="bs-tag">.flex-fill</span>
+      </div>
+      <p>Recommended shorthand combining <code>flex-grow</code>, <code>flex-shrink</code>, and <code>flex-basis</code>.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-code"><span>flex: 1; (1 1 0%)</span></div>
+        <div class="fx"><div class="fx-item target" style="flex:1;">A</div><div class="fx-item" style="flex:1;">Longer text</div><div class="fx-item" style="flex:1;">B</div></div>
+        <p class="demo-note">Equal columns regardless of content width.</p>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>flex: auto; (1 1 auto)</span></div>
+        <div class="fx"><div class="fx-item target" style="flex:auto;">A</div><div class="fx-item" style="flex:auto;">Longer text</div><div class="fx-item" style="flex:auto;">B</div></div>
+        <div class="demo-bs">.flex-fill</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>flex: none; (0 0 auto)</span></div>
+        <div class="fx"><div class="fx-item target" style="flex:none;">Rigid</div><div class="fx-item" style="flex:1;">Flexible sibling</div></div>
+        <p class="demo-note">Neither grows nor shrinks past content width.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="prop-row" id="p-align-self">
+    <div class="prop-spec">
+      <div class="prop-name">align-self</div>
+      <div class="prop-meta">
+        <span>Default: <strong>auto</strong></span>
+        <span class="bs-tag">.align-self-*</span>
+      </div>
+      <p>Overrides the container's <code>align-items</code> value for a single flex child.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-code"><span>auto</span><span class="demo-def">default</span></div>
+        <div class="fx fx-tall" style="align-items:center;"><div class="fx-item">1</div><div class="fx-item target" style="align-self:auto;">Target</div><div class="fx-item">3</div><div class="fx-item">4</div></div>
+        <div class="demo-bs">.align-self-auto</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>flex-start</span></div>
+        <div class="fx fx-tall" style="align-items:center;"><div class="fx-item">1</div><div class="fx-item target" style="align-self:flex-start;">Target</div><div class="fx-item">3</div><div class="fx-item">4</div></div>
+        <div class="demo-bs">.align-self-start</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>flex-end</span></div>
+        <div class="fx fx-tall" style="align-items:center;"><div class="fx-item">1</div><div class="fx-item target" style="align-self:flex-end;">Target</div><div class="fx-item">3</div><div class="fx-item">4</div></div>
+        <div class="demo-bs">.align-self-end</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>center</span></div>
+        <div class="fx fx-tall" style="align-items:flex-start;"><div class="fx-item">1</div><div class="fx-item target" style="align-self:center;">Target</div><div class="fx-item">3</div><div class="fx-item">4</div></div>
+        <div class="demo-bs">.align-self-center</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>baseline</span></div>
+        <div class="fx fx-tall" style="align-items:center;"><div class="fx-item">1</div><div class="fx-item target lg-text" style="align-self:baseline;">Target</div><div class="fx-item">3</div><div class="fx-item">4</div></div>
+        <div class="demo-bs">.align-self-baseline</div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-code"><span>stretch</span></div>
+        <div class="fx fx-tall" style="align-items:center;"><div class="fx-item">1</div><div class="fx-item target" style="align-self:stretch;">Target</div><div class="fx-item">3</div><div class="fx-item">4</div></div>
+        <div class="demo-bs">.align-self-stretch</div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="band band-alt" id="p-recipes">
+  <div class="band-head">
+    <h2>Practical layout patterns</h2>
+    <p class="band-sub">Auto-margin tricks and high-frequency CSS / Bootstrap 5 combinations.</p>
+  </div>
+  <div class="recipe-grid">
+    <div class="recipe-col">
+      <h3>Dead-center container</h3>
+      <p>Bootstrap: <code>.d-flex .justify-content-center .align-items-center</code></p>
+      <div class="fx" style="justify-content:center; align-items:center; height:100px;">
+        <div class="fx-item target">Centered</div>
+      </div>
+      <pre><code>.center-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}</code></pre>
+    </div>
+    <div class="recipe-col">
+      <h3>Split navbar (auto margin)</h3>
+      <p>Bootstrap: <code>.ms-auto</code> on the pushed right-hand item</p>
+      <div class="fx" style="align-items:center; height:100px;">
+        <div class="fx-item">Logo</div>
+        <div class="fx-item">Docs</div>
+        <div class="fx-item target" style="margin-left:auto;">Sign in</div>
+      </div>
+      <pre><code>.nav-action {
+  margin-left: auto;
+}</code></pre>
+    </div>
+    <div class="recipe-col">
+      <h3>Sticky footer column</h3>
+      <p>Bootstrap: <code>.d-flex .flex-column .min-vh-100</code> + <code>.mt-auto</code></p>
+      <div class="fx" style="flex-direction:column; height:130px;">
+        <div class="fx-item sm">Header</div>
+        <div class="fx-item sm alt">Content</div>
+        <div class="fx-item sm target" style="margin-top:auto;">Footer pinned</div>
+      </div>
+      <pre><code>.page { display: flex; flex-direction: column; min-height: 100vh; }
+.footer { margin-top: auto; }</code></pre>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
